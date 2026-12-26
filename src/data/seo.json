@@ -1,0 +1,131 @@
+{
+ "note": "検索とシェアのための文言（D9）。避ける言葉は使わない（banned_words.json でテスト）。本番は / が日本語、/en/ が英語",
+ "baseUrl": "https://no-copycat-chess.vercel.app",
+ "baseUrlProvisional": true,
+ "ogImage": "/og.png",
+ "pages": {
+  "ja": {
+   "path": "/",
+   "htmlLang": "ja",
+   "ogLocale": "ja_JP",
+   "title": "まねっこ禁止将棋｜相手と同じ動きは使えない5×5のミニ将棋（無料・CPU対戦）",
+   "description": "5×5の盤で王と駒4個ずつを動かす小さな将棋（8×8も選べる）。相手が直前に使った動き方は、次の自分の番に使えません。CPU対戦（3段階）も、1台のスマホで向かい合う2人対戦もOK。無料・登録不要。",
+   "targetWords": [
+    "ミニ将棋 無料",
+    "将棋 簡単",
+    "変わった将棋",
+    "2人用 ボードゲーム",
+    "まねっこ禁止将棋"
+   ],
+   "intro": {
+    "h": "どんなゲーム？",
+    "p": [
+     "5×5の盤で、王1個とふつうの駒4個ずつを動かす、小さな将棋です。駒はみんな同じ動き方で、動きは4つ（直進1・斜め1・直進2・桂馬）。",
+     "ただし、相手が直前に使った動き方は、次の自分の番に使えません。",
+     "自分の動きが、そのまま相手への「禁止」になる。王をねらわれたら、その動きを先に使って封じよう。"
+    ]
+   },
+   "rulesH": "遊び方",
+   "rules": [
+    "5×5の盤で、王1個とふつうの駒4個ずつを使います（8×8なら駒7個ずつ）。どの駒も同じ動き方で、前後左右どの向きにも動けます。",
+    "動きは4つ：直進1（たて・横に1マス）、斜め1（斜めに1マス）、直進2（たて・横にちょうど2マス。間の駒はとびこせる）、桂馬（たて2＋横1、またはたて1＋横2。間の駒はとびこせる）。",
+    "相手が直前に使った動きは、この番では使えません。先手の最初の一手は直進1だけです。",
+    "相手の駒があるマスに動くと取れます。取った駒は使えません。",
+    "相手の王を取れば勝ち。自分の王が相手側の一番奥の段に着き、次の相手の番で取られなければ、それでも勝ちです。同じ局面が3回出たら引き分けです。"
+   ],
+   "faqH": "よくある質問",
+   "faq": [
+    {
+     "q": "無料で遊べますか？",
+     "a": "はい、無料です。登録もダウンロードもいりません。"
+    },
+    {
+     "q": "将棋を知らなくても遊べますか？",
+     "a": "はい。駒は王とふつうの駒の2種類だけで、どの駒も同じ4つの動き方です。駒を選ぶと、行けるマスに印が出ます。"
+    },
+    {
+     "q": "盤の大きさは選べますか？",
+     "a": "はい。すぐ終わる5×5（王と駒4個ずつ）と、じっくり遊べる8×8（王と駒7個ずつ）を選べます。ルールは同じです。"
+    },
+    {
+     "q": "何人で遊べますか？",
+     "a": "2人用です。1人なら CPU（やさしい・ふつう・つよい）と、2人なら1台のスマホやタブレットを机に置いて向かい合って遊べます。"
+    }
+   ]
+  },
+  "en": {
+   "path": "/en/",
+   "htmlLang": "en",
+   "ogLocale": "en_US",
+   "title": "No Copycat Chess – 5×5 Mini Chess Where You Can't Copy Their Move (Free)",
+   "description": "A tiny 5×5 chess-like game where every piece moves the same four ways – but you can't use the move your opponent just made. Play the computer or a friend. Free.",
+   "targetWords": [
+    "mini chess online",
+    "chess variant",
+    "small board strategy game",
+    "No Copycat Chess"
+   ],
+   "intro": {
+    "h": "What is it?",
+    "p": [
+     "A tiny chess-like game on a 5×5 board: one king and four pieces each. Every piece moves the same four ways – Straight 1, Diagonal 1, Straight 2 and Knight.",
+     "The twist: you can't use the move your opponent just made.",
+     "Every move you make is a ban on your opponent. King under attack? Use that move first to block it."
+    ]
+   },
+   "rulesH": "How to play",
+   "rules": [
+    "Each side has one king and four pieces on a 5×5 board (seven pieces on 8×8). Every piece moves the same way, in any direction.",
+    "Four moves: Straight 1 (one square up, down, left or right), Diagonal 1 (one square diagonally), Straight 2 (exactly two squares straight, jumping over anything between) and Knight (two plus one in an L, jumping over pieces).",
+    "You can't use the move your opponent just used. The first player's very first move must be Straight 1.",
+    "Move onto an opponent's piece to capture it. Captured pieces are out of the game.",
+    "Capture the enemy king to win – or get your king to the far row and survive your opponent's next turn. The same position three times is a draw."
+   ],
+   "faqH": "FAQ",
+   "faq": [
+    {
+     "q": "Is it free?",
+     "a": "Yes. No sign-up, no download."
+    },
+    {
+     "q": "Do I need to know chess or shogi?",
+     "a": "No. There are only kings and plain pieces, and they all move the same four ways. Tap a piece to see where it can go."
+    },
+    {
+     "q": "Can I change the board size?",
+     "a": "Yes. Choose the quick 5×5 board (a king and four pieces each) or the longer 8×8 board (a king and seven pieces each). The rules are the same."
+    },
+    {
+     "q": "How many players?",
+     "a": "Two. Play the computer (easy, normal, strong) or put one phone or tablet on the table and face a friend."
+    }
+   ]
+  }
+ },
+ "structuredData": {
+  "@type": "VideoGame",
+  "genre": [
+   "Board game",
+   "Strategy"
+  ],
+  "gamePlatform": [
+   "Web browser"
+  ],
+  "playMode": [
+   "SinglePlayer",
+   "MultiPlayer"
+  ],
+  "numberOfPlayers": {
+   "minValue": 1,
+   "maxValue": 2
+  },
+  "offers": {
+   "price": 0,
+   "priceCurrency": "JPY"
+  },
+  "author": {
+   "name": "Ted App Lab",
+   "url": "https://app-lab-rust.vercel.app"
+  }
+ }
+}

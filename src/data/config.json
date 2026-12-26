@@ -1,0 +1,109 @@
+{
+  "note": "版は package.json だけに書く。boards の並びは先手（最初が王）。後手は点対称。maxPly は仮（K）",
+  "boards": {
+    "5": {
+      "layout": [
+        "c1",
+        "b1",
+        "d1",
+        "a2",
+        "e2"
+      ],
+      "maxPly": 200,
+      "kingWeight": 0
+    },
+    "8": {
+      "layout": [
+        "e1",
+        "b1",
+        "c1",
+        "d1",
+        "f1",
+        "g1",
+        "a2",
+        "h2"
+      ],
+      "maxPly": 300,
+      "kingWeight": 10
+    }
+  },
+  "moves": [
+    {
+      "id": 0,
+      "key": "straight1",
+      "shape": "circle",
+      "color": "#2a7fd6",
+      "name": {
+        "ja": "直進1",
+        "en": "Straight 1"
+      }
+    },
+    {
+      "id": 1,
+      "key": "diagonal1",
+      "shape": "diamond",
+      "color": "#1d9e75",
+      "name": {
+        "ja": "斜め1",
+        "en": "Diagonal 1"
+      }
+    },
+    {
+      "id": 2,
+      "key": "straight2",
+      "shape": "square",
+      "color": "#d97b29",
+      "name": {
+        "ja": "直進2",
+        "en": "Straight 2"
+      }
+    },
+    {
+      "id": 3,
+      "key": "knight",
+      "shape": "triangle",
+      "color": "#8b5cd6",
+      "name": {
+        "ja": "桂馬",
+        "en": "Knight"
+      }
+    }
+  ],
+  "sides": [
+    {
+      "color": "#d6453d",
+      "name": {
+        "ja": "先手",
+        "en": "First"
+      }
+    },
+    {
+      "color": "#2b4c7e",
+      "name": {
+        "ja": "後手",
+        "en": "Second"
+      }
+    }
+  ],
+  "cpu": {
+    "easy": {
+      "depth": 1,
+      "randomRate": 0.3333
+    },
+    "normal": {
+      "depth": 3
+    },
+    "strong": {
+      "maxDepth": 6,
+      "timeLimitMs": 1500
+    }
+  },
+  "cpuDelayMs": 400,
+  "share": {
+    "hashtag": {
+      "ja": "#まねっこ禁止将棋",
+      "en": ""
+    }
+  },
+  "portal": "https://app-lab-rust.vercel.app/?utm_source=no-copycat-chess&utm_medium=referral&utm_campaign={title|result}"
+}
