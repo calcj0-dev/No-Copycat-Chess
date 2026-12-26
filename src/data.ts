@@ -22,10 +22,10 @@ const isColor = (x: unknown) => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(
 /** 中身を確かめ、問題の一覧を返す（空なら OK） */
 export function validateData(c: Config, msgs: Record<Locale, Record<string, unknown>>, s: Seo): string[] {
   const e: string[] = [];
-  for (const [n, pieces] of [[5, 5], [8, 8]] as const) {
+  for (const [n, pieces] of [[5, 5], [7, 7]] as const) {
     const b = c.boards?.[n];
     // 先手の並びは手前の2段だけ（後手と重ならない）
-    if (b?.layout?.length !== pieces || new Set(b.layout).size !== pieces || !b.layout.every((q) => new RegExp(`^[a-${'abcdefgh'[n - 1]}][12]$`).test(q))) e.push(`config.boards.${n} の並びがおかしい`);
+    if (b?.layout?.length !== pieces || new Set(b.layout).size !== pieces || !b.layout.every((q) => new RegExp(`^[a-${'abcdefg'[n - 1]}][12]$`).test(q))) e.push(`config.boards.${n} の並びがおかしい`);
     if (!isNum(b?.maxPly, 1, 1000) || !isNum(b?.kingWeight, 0, 100)) e.push(`config.boards.${n} の数字がおかしい`);
   }
   if (c.moves?.length !== 4 || c.moves.some((m, i) => m.id !== i || !isColor(m.color) || !LOCALES.every((l) => isStr(m.name?.[l])))) e.push('config.moves が4つの動きでない');

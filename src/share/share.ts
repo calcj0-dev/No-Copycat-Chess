@@ -16,7 +16,7 @@ export function shareText(st: Outcome, mode: Mode, loc: Locale = getLocale()): s
     : st.winner === st.seatSide ? `shareWin${by}` : `shareLose${by}`;
   const side = two ? (st.winner ?? 0) : st.seatSide;
   const text = t(key, { lv: t(mode, {}, loc), n: st.ply, move: st.last < 0 ? '' : kindName(st.last as 0, loc), side: sideName(side, loc) }, loc);
-  return [(st.n === 8 ? t('size8tag', {}, loc) : '') + text, config.share.hashtag[loc]].filter(Boolean).join(' ');
+  return [(st.n === 7 ? t('size7tag', {}, loc) : '') + text, config.share.hashtag[loc]].filter(Boolean).join(' ');
 }
 /** 終わり方の一言。lost：見ている人が負けた */
 export function endText(st: Pick<State, 'reason' | 'ply'>, lost = false): string {

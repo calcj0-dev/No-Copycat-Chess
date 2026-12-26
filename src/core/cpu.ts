@@ -18,7 +18,7 @@ const { maxDepth, timeLimitMs } = config.cpu.strong;
 type Counter = { n: number; deadline: number };
 class Timeout extends Error {}
 
-/** 形勢：駒の数の差×100。8×8 は王の進み具合の差も足す（V1） */
+/** 形勢：駒の数の差×100。7×7 は王の進み具合の差も足す（V1） */
 export function material(b: readonly Cell[], s: Side): number {
   let v = 0;
   for (const p of b) if (p) v += sideOf(p) === s ? 100 : -100;

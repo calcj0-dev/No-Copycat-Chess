@@ -9,7 +9,7 @@
    "htmlLang": "ja",
    "ogLocale": "ja_JP",
    "title": "まねっこ禁止将棋｜相手と同じ動きは使えない5×5のミニ将棋（無料・CPU対戦）",
-   "description": "5×5の盤で王と駒4個ずつを動かす小さな将棋（8×8も選べる）。相手が直前に使った動き方は、次の自分の番に使えません。CPU対戦（3段階）も、1台のスマホで向かい合う2人対戦もOK。無料・登録不要。",
+   "description": "5×5の盤で王と駒4個ずつを動かす小さな将棋（7×7も選べる）。相手が直前に使った動き方は、次の自分の番に使えません。CPU対戦（3段階）も、1台のスマホで向かい合う2人対戦もOK。無料・登録不要。",
    "targetWords": [
     "ミニ将棋 無料",
     "将棋 簡単",
@@ -27,7 +27,7 @@
    },
    "rulesH": "遊び方",
    "rules": [
-    "5×5の盤で、王1個とふつうの駒4個ずつを使います（8×8なら駒7個ずつ）。どの駒も同じ動き方で、前後左右どの向きにも動けます。",
+    "5×5の盤で、王1個とふつうの駒4個ずつを使います（7×7なら駒6個ずつ）。どの駒も同じ動き方で、前後左右どの向きにも動けます。",
     "動きは4つ：直進1（たて・横に1マス）、斜め1（斜めに1マス）、直進2（たて・横にちょうど2マス。間の駒はとびこせる）、桂馬（たて2＋横1、またはたて1＋横2。間の駒はとびこせる）。",
     "相手が直前に使った動きは、この番では使えません。先手の最初の一手は直進1だけです。",
     "相手の駒があるマスに動くと取れます。取った駒は使えません。",
@@ -45,7 +45,7 @@
     },
     {
      "q": "盤の大きさは選べますか？",
-     "a": "はい。すぐ終わる5×5（王と駒4個ずつ）と、じっくり遊べる8×8（王と駒7個ずつ）を選べます。ルールは同じです。"
+     "a": "はい。すぐ終わる5×5（王と駒4個ずつ）と、じっくり遊べる7×7（王と駒6個ずつ）を選べます。ルールは同じです。"
     },
     {
      "q": "何人で遊べますか？",
@@ -75,7 +75,7 @@
    },
    "rulesH": "How to play",
    "rules": [
-    "Each side has one king and four pieces on a 5×5 board (seven pieces on 8×8). Every piece moves the same way, in any direction.",
+    "Each side has one king and four pieces on a 5×5 board (six pieces on 7×7). Every piece moves the same way, in any direction.",
     "Four moves: Straight 1 (one square up, down, left or right), Diagonal 1 (one square diagonally), Straight 2 (exactly two squares straight, jumping over anything between) and Knight (two plus one in an L, jumping over pieces).",
     "You can't use the move your opponent just used. The first player's very first move must be Straight 1.",
     "Move onto an opponent's piece to capture it. Captured pieces are out of the game.",
@@ -93,7 +93,7 @@
     },
     {
      "q": "Can I change the board size?",
-     "a": "Yes. Choose the quick 5×5 board (a king and four pieces each) or the longer 8×8 board (a king and seven pieces each). The rules are the same."
+     "a": "Yes. Choose the quick 5×5 board (a king and four pieces each) or the longer 7×7 board (a king and six pieces each). The rules are the same."
     },
     {
      "q": "How many players?",

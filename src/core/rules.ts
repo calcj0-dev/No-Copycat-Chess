@@ -3,7 +3,7 @@
 import config from '../data/config.json' with { type: 'json' };
 import { mulberry32, type Rng } from './rng.ts';
 
-export type Size = 5 | 8;
+export type Size = 5 | 7;
 export type Side = 0 | 1; // 0 先手、1 後手
 export type Kind = 0 | 1 | 2 | 3; // 動き：0 直進1、1 斜め1、2 直進2、3 桂馬
 export type Cell = 0 | 1 | 2 | 3 | 4; // 0 空き、1 先手の駒、2 先手の王、3 後手の駒、4 後手の王
@@ -26,7 +26,7 @@ export type State = {
   rnd: Rng;
 };
 
-export const SIZES: readonly Size[] = [5, 8];
+export const SIZES: readonly Size[] = [5, 7];
 export const KINDS: readonly Kind[] = [0, 1, 2, 3];
 const OFFS: [number, number][][] = [
   [[1, 0], [-1, 0], [0, 1], [0, -1]],
@@ -42,19 +42,19 @@ const makeTargets = (n: number): number[][][] =>
         .map(([r, c]) => r * n + c),
     ),
   );
-const TARGETS: Record<Size, number[][][]> = { 5: makeTargets(5), 8: makeTargets(8) };
+const TARGETS: Record<Size, number[][][]> = { 5: makeTargets(5), 7: makeTargets(7) };
 /** targets(n)[動き][マス] ＝ 行き先の一覧 */
 export const targets = (n: Size): number[][][] => TARGETS[n];
 
-export const sizeOf = (b: readonly Cell[]): Size => (b.length === 64 ? 8 : 5);
+export const sizeOf = (b: readonly Cell[]): Size => (b.length === 49 ? 7 : 5);
 export const sideOf = (p: Cell): Side | -1 => (p === 0 ? -1 : p < 3 ? 0 : 1);
 export const kingOf = (s: Side): Cell => (s === 0 ? 2 : 4);
 export const other = (s: Side): Side => (s === 0 ? 1 : 0);
 export const goalRow = (s: Side, n: Size): number => (s === 0 ? n - 1 : 0);
 export const maxPly = (n: Size): number => config.boards[n].maxPly;
 /** 「c3」→ マス番号 */
-export const squareOf = (name: string, n: Size): number => (Number(name.slice(1)) - 1) * n + 'abcdefgh'.indexOf(name[0]!);
-export const squareName = (s: number, n: Size): string => 'abcdefgh'[s % n]! + (Math.floor(s / n) + 1);
+export const squareOf = (name: string, n: Size): number => (Number(name.slice(1)) - 1) * n + 'abcdefg'.indexOf(name[0]!);
+export const squareName = (s: number, n: Size): string => 'abcdefg'[s % n]! + (Math.floor(s / n) + 1);
 /** 画面の i 番目（左上から）のマス。席0 の側が下（後手なら盤を180度回す） */
 export const squareAt = (i: number, n: Size, seat: Side): number => {
   const r = Math.floor(i / n);

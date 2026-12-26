@@ -62,7 +62,7 @@ export function markSvg(y: Kind, state: 'on' | 'off' | 'dim' = 'on'): string {
 /** 盤の絵 500×500（タイトル・シェア画像・og.png）。last：最後に動いた先 */
 export function boardSvg(b: readonly Cell[], n: Size, seat: Side, last = -1, px = 0): string {
   const cz = 476 / n;
-  const gap = n === 8 ? 4 : 7;
+  const gap = n === 7 ? 4 : 7;
   const cells = b.map((_, i) => {
     const s = squareAt(i, n, seat);
     const p = b[s]!;
@@ -71,7 +71,7 @@ export function boardSvg(b: readonly Cell[], n: Size, seat: Side, last = -1, px 
     const w = cz - gap;
     const row = Math.floor(s / n);
     const fill = s === last ? '#a9ccf2' : row === goalRow(0, n) ? '#f4cfc6' : row === goalRow(1, n) ? '#cfdbef' : '#f3deb6';
-    return `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${n === 8 ? 5 : 8}" fill="${fill}"/>` + (p ? `<g transform="translate(${x + w * 0.04} ${y + w * 0.04}) scale(${(w * 0.92) / 100})">${pieceBody(p, sideOf(p) === seat)}</g>` : '');
+    return `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${n === 7 ? 5 : 8}" fill="${fill}"/>` + (p ? `<g transform="translate(${x + w * 0.04} ${y + w * 0.04}) scale(${(w * 0.92) / 100})">${pieceBody(p, sideOf(p) === seat)}</g>` : '');
   });
   const size = px ? ` xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}"` : '';
   return `<svg class="board-art"${size} viewBox="0 0 500 500" aria-hidden="true"><rect width="500" height="500" rx="24" fill="#a8713a"/><rect x="5" y="5" width="490" height="490" rx="20" fill="#c08b50"/>${cells.join('')}</svg>`;

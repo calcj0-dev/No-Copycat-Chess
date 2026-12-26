@@ -12,16 +12,15 @@
       "maxPly": 200,
       "kingWeight": 0
     },
-    "8": {
+    "7": {
       "layout": [
-        "e1",
+        "d1",
         "b1",
         "c1",
-        "d1",
+        "e1",
         "f1",
-        "g1",
         "a2",
-        "h2"
+        "g2"
       ],
       "maxPly": 300,
       "kingWeight": 10

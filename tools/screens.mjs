@@ -1,4 +1,4 @@
-// 画面のテスト（設計書 8章）：幅 360・390・1100px で、全部の相手・5×5 と 8×8 を最後まで遊ぶ。
+// 画面のテスト（設計書 8章）：幅 360・390・1100px で、全部の相手・5×5 と 7×7 を最後まで遊ぶ。
 // 使い方：npm run build のあと node tools/screens.mjs [写真を置くフォルダ]。8つのブラウザで同時に動かす
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -10,8 +10,8 @@ if (outDir) mkdirSync(outDir, { recursive: true });
 const cases = [];
 for (const [w, h] of [[390, 844], [1100, 800]])
   for (const mode of ['easy', 'normal', 'strong', 'two'])
-    for (const n of [8, 5]) cases.push({ w, h, mode, n, path: (n === 8) === w < 900 ? '/en/' : '/' });
-cases.push({ w: 360, h: 740, mode: 'normal', n: 5, path: '/en/' }, { w: 360, h: 740, mode: 'two', n: 8, path: '/' });
+    for (const n of [7, 5]) cases.push({ w, h, mode, n, path: (n === 7) === w < 900 ? '/en/' : '/' });
+cases.push({ w: 360, h: 740, mode: 'normal', n: 5, path: '/en/' }, { w: 360, h: 740, mode: 'two', n: 7, path: '/' });
 
 // 3つ目の引数で、名前（例：390-two-8）に当てはまるものだけにする
 if (process.argv[3]) cases.splice(0, cases.length, ...cases.filter((c) => `${c.w}-${c.mode}-${c.n}`.includes(process.argv[3])));

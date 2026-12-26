@@ -29,8 +29,8 @@ describe('シェアの文（D7）', () => {
     ['normal', end(1, 'king'), 'まねっこ禁止将棋で「ふつう」CPU に19手で負けた…最後は桂馬で王を取られた #まねっこ禁止将棋'],
     ['normal', end(1, 'reach'), 'まねっこ禁止将棋で「ふつう」CPU に19手で負けた…王に奥の段まで逃げきられた #まねっこ禁止将棋'],
     ['normal', end(null, 'repeat'), 'まねっこ禁止将棋で「ふつう」CPU と19手、同じ形が3回で引き分け #まねっこ禁止将棋'],
-    ['normal', end(null, 'maxply', { n: 8, ply: 300 }), '【8×8】まねっこ禁止将棋で「ふつう」CPU と300手まで戦って引き分け #まねっこ禁止将棋'],
-    ['two', end(1, 'king', { n: 8 }), '【8×8】まねっこ禁止将棋で2人対戦。19手で後手の勝ち（桂馬で王取り） #まねっこ禁止将棋'],
+    ['normal', end(null, 'maxply', { n: 7, ply: 300 }), '【7×7】まねっこ禁止将棋で「ふつう」CPU と300手まで戦って引き分け #まねっこ禁止将棋'],
+    ['two', end(1, 'king', { n: 7 }), '【7×7】まねっこ禁止将棋で2人対戦。19手で後手の勝ち（桂馬で王取り） #まねっこ禁止将棋'],
     ['two', end(null, 'maxply', { ply: 200 }), 'まねっこ禁止将棋で2人対戦。200手まで戦って引き分け #まねっこ禁止将棋'],
   ] as const)('%s', (mode, st, want) => expect(shareText(st, mode, 'ja')).toBe(want));
   it('英語はハッシュタグなし', () => expect(shareText(end(0, 'king'), 'strong', 'en')).toBe('Beat the Strong CPU at No Copycat Chess in 19 moves! Took the king with Knight (First)'));

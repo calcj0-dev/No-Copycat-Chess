@@ -1,6 +1,6 @@
 {
   "title": "No Copycat Chess",
-  "lead": "Tiny chess on a 5×5 (or 8×8) board where you can't use the move your opponent just made.",
+  "lead": "Tiny chess on a 5×5 (or 7×7) board where you can't use the move your opponent just made.",
   "opponent": "Opponent",
   "easy": "Easy",
   "normal": "Normal",
@@ -54,8 +54,6 @@
   "lostReach": "Their king reached the far row…",
   "size": "Board size",
   "size5": "5×5 (quick)",
-  "size8": "8×8 (longer)",
-  "size8tag": "[8×8] ",
   "winNoMove": "No moves left!",
   "shareDrawMax": "Drew with the {lv} CPU at No Copycat Chess after a {n}-move battle",
   "shareTwoDrawMax": "Two-player No Copycat Chess: draw after a {n}-move battle",
@@ -68,5 +66,7 @@
   "shareText": "Text to share",
   "shareImage": "Share with image",
   "imageAlt": "Final board and result",
-  "thinkTime": "Strong: longest move {ms} ms / last search {d} deep"
+  "thinkTime": "Strong: longest move {ms} ms / last search {d} deep",
+  "size7": "7×7 (longer)",
+  "size7tag": "[7×7] "
 }

@@ -1,5 +1,5 @@
 """IDEA-078 まねっこ禁止将棋 ルールと CPU の参照実装（正しさの基準）。sim/core.js と同じ動き。
-盤は 5×5 か 8×8（V1）。マス番号 = 段×n + 筋。段 0 が先手の一番手前（1段）、段 n-1 が後手の一番手前。
+盤は 5×5 か 7×8（V1）。マス番号 = 段×n + 筋。段 0 が先手の一番手前（1段）、段 n-1 が後手の一番手前。
 駒：0 空き、1 先手の駒、2 先手の王、3 後手の駒、4 後手の王。手番 0＝先手、1＝後手。
 動き：0 直進1、1 斜め1、2 直進2、3 桂馬。
 """
@@ -24,9 +24,9 @@ def targets(n):
         _TG[n] = T
     return _TG[n]
 TARGETS = targets(5)
-LAYOUT = {5: ['c1', 'b1', 'd1', 'a2', 'e2'], 8: ['e1', 'b1', 'c1', 'd1', 'f1', 'g1', 'a2', 'h2']}   # 先手。最初が王。後手は点対称
-MAX_PLY = {5: 200, 8: 300}   # 安全のための上限（仮 K）。超えたら引き分け
-KING_WEIGHT = {5: 0, 8: 10}  # CPU の形勢判断：王の進み具合の重み（8×8 だけ）
+LAYOUT = {5: ['c1', 'b1', 'd1', 'a2', 'e2'], 7: ['d1', 'b1', 'c1', 'e1', 'f1', 'a2', 'g2']}   # 先手。最初が王。後手は点対称
+MAX_PLY = {5: 200, 7: 300}   # 安全のための上限（仮 K）。超えたら引き分け
+KING_WEIGHT = {5: 0, 7: 10}  # CPU の形勢判断：王の進み具合の重み（7×7 だけ）
 
 def mulberry32(a):
     a &= 0xffffffff
@@ -42,7 +42,7 @@ def mulberry32(a):
 def side_of(p): return 0 if p in (1, 2) else 1 if p in (3, 4) else -1
 def king_of(side): return 2 if side == 0 else 4
 def goal_row(side, n=5): return n - 1 if side == 0 else 0
-def nof(b): return 8 if len(b) == 64 else 5
+def nof(b): return 7 if len(b) == 49 else 5
 
 def initial_board(n=5):
     b = [0] * (n * n)
@@ -53,7 +53,7 @@ def initial_board(n=5):
     return b
 
 def new_game(seed, first_side=None, n=5):
-    """first_side：人（席0）が先手なら 0、後手なら 1。指定がなければ乱数で決める（D5）。n：盤の大きさ 5 か 8"""
+    """first_side：人（席0）が先手なら 0、後手なら 1。指定がなければ乱数で決める（D5）。n：盤の大きさ 5 か 7"""
     rnd = mulberry32(seed)
     if first_side is None: first_side = 0 if rnd() < 0.5 else 1
     st = {'board': initial_board(n), 'n': n, 'turn': 0, 'last': -1, 'ply': 0, 'over': False, 'winner': None, 'reason': None,
@@ -135,7 +135,7 @@ def threatened(board, side, last_for_opp):
 W = 10000
 
 def material(b, s):
-    """形勢：駒の数の差×100（8×8 は王の進み具合の差×10 も足す。V1）"""
+    """形勢：駒の数の差×100（7×7 は王の進み具合の差×10 も足す。V1）"""
     mine = sum(1 for p in b if side_of(p) == s); theirs = sum(1 for p in b if side_of(p) == 1 - s)
     v = 100 * (mine - theirs); n = nof(b); kw = KING_WEIGHT[n]
     if kw:

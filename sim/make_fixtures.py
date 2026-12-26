@@ -13,7 +13,7 @@ if __name__ == '__main__':
     for g in range(230):
         lv = [rr.choice(['easy', 'normal']), rr.choice(['easy', 'normal'])]
         if g < 6: lv = [rr.choice(['easy', 'normal']), 'strong']
-        cases.append({'n': 8 if g >= 200 else 5, 'lv': lv, 'seed': rr.randrange(1, 10**9)})
+        cases.append({'n': 7 if g >= 200 else 5, 'lv': lv, 'seed': rr.randrange(1, 10**9)})
     with Pool(max(2, (os.cpu_count() or 4) // 2)) as pool: out = pool.map(play, cases, chunksize=1)
     with open(os.path.join(here, '..', 'tests', 'fixtures', 'crosscheck-230.json'), 'w', encoding='utf-8') as f: json.dump(out, f, separators=(',', ':'))
     print(f'{len(out)} games')

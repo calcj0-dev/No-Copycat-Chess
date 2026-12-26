@@ -1,13 +1,13 @@
 // IDEA-078 まねっこ禁止将棋 ルールと CPU（sim/rules.py と同じ動き。本番は src/core/*.ts）
-// 盤は 5×5 か 8×8。マス = 段×n+筋（段0＝先手の一番手前）。駒 0空き 1先手の駒 2先手の王 3後手の駒 4後手の王。動き 0直進1 1斜め1 2直進2 3桂馬
+// 盤は 5×5 か 7×8。マス = 段×n+筋（段0＝先手の一番手前）。駒 0空き 1先手の駒 2先手の王 3後手の駒 4後手の王。動き 0直進1 1斜め1 2直進2 3桂馬
 const Rules = (() => {
   const OFFS = [[[1,0],[-1,0],[0,1],[0,-1]], [[1,1],[1,-1],[-1,1],[-1,-1]], [[2,0],[-2,0],[0,2],[0,-2]], [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]];
   const TG = {};
   function targets(n) { if (!TG[n]) TG[n] = OFFS.map(os => [...Array(n * n).keys()].map(s => { const r = Math.floor(s / n), c = s % n, o = []; for (const [dr, dc] of os) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < n && cc >= 0 && cc < n) o.push(rr * n + cc); } return o; })); return TG[n]; }
   const TARGETS = targets(5);
-  const LAYOUT = { 5: ['c1', 'b1', 'd1', 'a2', 'e2'], 8: ['e1', 'b1', 'c1', 'd1', 'f1', 'g1', 'a2', 'h2'] };   // 先手。最初が王。後手は点対称（V1）
-  const MAX_PLY = { 5: 200, 8: 300 }, KING_WEIGHT = { 5: 0, 8: 10 }, W = 10000;
-  const nof = b => b.length === 64 ? 8 : 5;
+  const LAYOUT = { 5: ['c1', 'b1', 'd1', 'a2', 'e2'], 7: ['d1', 'b1', 'c1', 'e1', 'f1', 'a2', 'g2'] };   // 先手。最初が王。後手は点対称（V1）
+  const MAX_PLY = { 5: 200, 7: 300 }, KING_WEIGHT = { 5: 0, 7: 10 }, W = 10000;
+  const nof = b => b.length === 49 ? 7 : 5;
   function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const sideOf = p => p === 1 || p === 2 ? 0 : p === 3 || p === 4 ? 1 : -1;
   const kingOf = s => s === 0 ? 2 : 4;

@@ -150,25 +150,25 @@ describe('8 同じ局面・9 動かせる手がない・10 王の印・11 CPU', 
   });
 });
 
-describe('13 8×8版・盤の向き', () => {
+describe('13 7×7版・盤の向き', () => {
   it('並び（点対称）と最初の一手', () => {
-    const p: Record<string, Cell> = { e1: 2, d8: 4 };
-    for (const s of 'b1 c1 d1 f1 g1 a2 h2'.split(' ')) p[s] = 1;
-    for (const s of 'g8 f8 e8 c8 b8 h7 a7'.split(' ')) p[s] = 3;
-    expect(initialBoard(8)).toEqual(pos(p, 0, -1, 8).board);
-    expect(legal(newGame(1, 0, 8)).every((m) => m[2] === S1)).toBe(true);
+    const p: Record<string, Cell> = { d1: 2, d7: 4 };
+    for (const s of 'b1 c1 e1 f1 a2 g2'.split(' ')) p[s] = 1;
+    for (const s of 'f7 e7 c7 b7 g6 a6'.split(' ')) p[s] = 3;
+    expect(initialBoard(7)).toEqual(pos(p, 0, -1, 7).board);
+    expect(legal(newGame(1, 0, 7)).every((m) => m[2] === S1)).toBe(true);
   });
-  it('8段が先手の奥の段', () => {
-    const st = pos({ d7: 2, a1: 1, h3: 4, h2: 3 }, 0, -1, 8);
-    go(st, 'd7', 'd8', S1);
+  it('7段が先手の奥の段', () => {
+    const st = pos({ d6: 2, a1: 1, g3: 4, g2: 3 }, 0, -1, 7);
+    go(st, 'd6', 'd7', S1);
     expect(end(st)).toEqual([true, 0, 'reach']);
   });
-  it('形勢は 8×8 だけ王の進み具合も見る', () => {
-    expect(material(initialBoard(8), 0)).toBe(0);
-    expect(material(pos({ a3: 2, h8: 4 }, 0, -1, 8).board, 0)).toBe(20);
+  it('形勢は 7×7 だけ王の進み具合も見る', () => {
+    expect(material(initialBoard(7), 0)).toBe(0);
+    expect(material(pos({ a3: 2, g7: 4 }, 0, -1, 7).board, 0)).toBe(20);
     expect(material(pos({ a3: 2, e5: 4 }).board, 0)).toBe(0);
   });
-  it.each([[5, 200], [8, 300]] as const)('%s×%s：手数の上限で引き分け', (n, max) => {
+  it.each([[5, 200], [7, 300]] as const)('%s×%s：手数の上限で引き分け', (n, max) => {
     expect(maxPly(n)).toBe(max);
     const st = pos({ a1: 2, b1: 1, e5: 4, d5: 3 }, 0, -1, n, max - 1);
     move(st, [sq('b1', n), sq('b2', n), S1]);

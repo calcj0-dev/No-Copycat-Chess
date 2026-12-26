@@ -33,7 +33,7 @@ export function renderTitle(root: HTMLElement, onStart: (mode: Mode, n: Size) =>
   root.querySelector('.panel')!.addEventListener('click', (e) => {
     const v = (e.target as HTMLElement).closest<HTMLElement>('[data-set]')?.dataset.set;
     if (!v) return;
-    if (v === '5' || v === '8') save('size', (n = Number(v) as Size));
+    if (v === '5' || v === '7') save('size', (n = Number(v) as Size));
     else save('opp', (mode = v as Mode));
     sfx.tap();
     mark();

@@ -51,7 +51,7 @@ export async function resultImage(st: State, heading: string, sub: string): Prom
   g.font = body(34);
   y = wrap(g, sub, 62, y + 76, 520, 48);
   g.fillStyle = '#6f604c';
-  g.fillText(`${st.n === 8 ? '8×8  ' : ''}${t('plies', { n: st.ply })}`, 62, y + 56);
+  g.fillText(`${st.n === 7 ? '7×7  ' : ''}${t('plies', { n: st.ply })}`, 62, y + 56);
   g.font = body(25);
   g.fillText(pageUrl(getLocale()).replace(/^https:\/\/|\/$/g, ''), 62, 576);
   g.drawImage(board, 618, 39, 552, 552);

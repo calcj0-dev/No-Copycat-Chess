@@ -15,6 +15,6 @@ export function battle(a: Level, b: Level, n: Size, from: number, games: number,
 /** 5×5 は時間で区切られないので、毎回同じ数字になる（区切りは 1分にのばす） */
 export const exact = (a: Level, b: Level, n: Size, games: number, want: [number, number, number], from = 0) =>
   it(`${n}×${n} ${from}〜の${games}局 ${a} 対 ${b}`, { timeout: 120000 }, () => expect(battle(a, b, n, from, games, 60000)).toEqual(want));
-/** 8×8 の「つよい」は時間で区切るので、勝ち越しだけ確かめる（テストでは1手 0.15秒） */
+/** 7×7 の「つよい」は時間で区切るので、勝ち越しだけ確かめる（テストでは1手 0.15秒） */
 export const mostly = (from: number) =>
-  it(`8×8 つよいはふつうに勝ち越す（${from}〜）`, { timeout: 120000 }, () => expect(battle('strong', 'normal', 8, from, 5, 150)[0]).toBeGreaterThanOrEqual(3));
+  it(`7×7 つよいはふつうに勝ち越す（${from}〜）`, { timeout: 120000 }, () => expect(battle('strong', 'normal', 7, from, 5, 150)[0]).toBeGreaterThanOrEqual(3));
