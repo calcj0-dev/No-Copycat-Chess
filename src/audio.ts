@@ -55,6 +55,8 @@ const tri = (freqs: number[], step: number, dur: number, gain: number): Tone[] =
 export const sfx = {
   /** ボタン・駒を選ぶ：コッ */
   tap: () => play([{ freq: 660, type: 'triangle', dur: 0.06, gain: 0.07 }]),
+  /** 選ぶのをやめる：コトッ（低め） */
+  cancel: () => play([{ freq: 440, to: 330, type: 'triangle', dur: 0.08, gain: 0.07 }]),
   /** 駒を指す：パチッ */
   move: () => play([{ freq: 260, to: 150, dur: 0.1, gain: 0.16 }, { freq: 2100, to: 1300, type: 'triangle', dur: 0.04, gain: 0.05 }]),
   /** 取る：パチッ＋ポン */

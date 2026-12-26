@@ -30,7 +30,7 @@
   "waiting": "Opponent's turn",
   "thinking": "Thinking…",
   "pickPiece": "Tap a piece to move",
-  "pickTarget": "Tap a marked square",
+  "pickTarget": "Tap a mark, or the piece to cancel",
   "kingDanger": "Your king is under attack ({moves})",
   "mustTake": "Capture the king on your back row or lose!",
   "winKing": "King captured!",

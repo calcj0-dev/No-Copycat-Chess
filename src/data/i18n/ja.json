@@ -30,7 +30,7 @@
   "waiting": "相手の番",
   "thinking": "考え中…",
   "pickPiece": "動かす駒をタップ",
-  "pickTarget": "印のマスをタップして動かす",
+  "pickTarget": "印のマスへ／もう一度タップで取り消し",
   "kingDanger": "王がねらわれている（{moves}）",
   "mustTake": "奥の段の王を取らないと負け！",
   "winKing": "王を取った！",

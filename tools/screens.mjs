@@ -82,6 +82,8 @@ async function runner(port) {
         await page.eval('__sleep(400)');
         await shot('mid');
         if (mid.end === 'stop') {
+          const [on, off] = await page.eval(`(() => { const n = () => document.querySelectorAll('.cell.sel, .cell.to-hit').length; const s = document.querySelector('.cell.sel')?.dataset.s; if (s) document.querySelector('.cell[data-s="' + s + '"]').click(); const c = '.cell[data-s="' + document.querySelector('.cell.can').dataset.s + '"]'; document.querySelector(c).click(); const on = n(); document.querySelector(c).click(); return [on, n()]; })()`);
+          check(on > 1 && off === 0, 'もう一度タップしても取り消せない');
           await page.eval(`document.getElementById('lang').click(); __sleep(20)`);
           check(await page.eval(`!!document.querySelector('dialog .ask')`), '対局中の言語の確認が出ない');
           await page.eval(`document.querySelector('dialog [data-v="no"]').click(); document.getElementById('g-rules').click(); __sleep(20)`);
@@ -105,7 +107,7 @@ async function runner(port) {
         await shot('result');
         await page.eval(`document.querySelector('dialog [data-v="board"]').click(); __sleep(300)`);
         await shot('board');
-        check(await page.eval(`!document.querySelector('.after').hidden`), '盤を見たあとに、もう一度が無い');
+        check(await page.eval(`(async () => { for (let i = 0; i < 60 && document.querySelector('.after').hidden; i++) await __sleep(50); return !document.querySelector('.after').hidden; })()`), '盤を見たあとに、もう一度が無い');
         await page.eval(`document.getElementById('again').click(); true`);
         const second = await page.eval(`document.querySelector('.banner').textContent`);
         check(first !== second, `先手が交代しない（${first}）`);

@@ -28,7 +28,7 @@ h1, h2 { font-family: var(--head); font-weight: 700; }
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px;
   background: var(--card); color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none;
 }
-.pill:hover { background: #fff; }
+@media (hover: hover) { .pill:hover { background: #fff; } }
 
 .btn {
   --b: var(--red); --e: var(--red2);
@@ -99,7 +99,7 @@ h1, h2 { font-family: var(--head); font-weight: 700; }
 .b7 .cell { border-radius: 4px; }
 .goal0 { background: #f4cfc6; } .goal1 { background: #cfdbef; }
 .can, .to-hit { cursor: pointer; }
-.can:hover { filter: brightness(1.06); }
+@media (hover: hover) { .can:hover { filter: brightness(1.06); } } /* スマホでは、取り消したあとも明るいまま残るため */
 .from { box-shadow: inset 0 0 0 3px rgba(31, 115, 204, .45); }
 .to { box-shadow: inset 0 0 0 3px var(--blue); }
 .sel { box-shadow: inset 0 0 0 4px var(--ink); background: #fff6d8; }

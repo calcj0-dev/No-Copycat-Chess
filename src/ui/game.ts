@@ -95,7 +95,7 @@ export function startGame(root: HTMLElement, mode: Mode, n: Size, seatSide: Side
       else {
         if (st.pendingReach !== null) lines.push([t('mustTake'), true]);
         else if (threats.length) lines.push([t('kingDanger', { moves: kindNames(threats) }), true]);
-        lines.push([t(st.ply === 0 ? 'firstMoveOnly' : sel >= 0 ? 'pickTarget' : 'pickPiece'), false]);
+        lines.push([t(sel >= 0 ? 'pickTarget' : st.ply === 0 ? 'firstMoveOnly' : 'pickPiece'), false]);
       }
       $(`.bar${k} .say`).innerHTML = lines.map(([x, warn]) => `<div${warn ? ' class="warn"' : ''}>${esc(x)}</div>`).join('');
     }
@@ -163,6 +163,7 @@ export function startGame(root: HTMLElement, mode: Mode, n: Size, seatSide: Side
     if (m) return doMove(m);
     const next = s !== sel && moves.some((x) => x[0] === s) ? s : -1; // もう一度タップすると選ぶのをやめる
     if (next >= 0) sfx.tap();
+    else if (sel >= 0) sfx.cancel();
     sel = next;
     render();
   });
