@@ -53,6 +53,7 @@ export function headHtml(loc: Locale, version: string, d = loadSeoData()): strin
   return [
     `<title>${esc(pg.title)}</title>`,
     m('name', 'description', pg.description),
+    m('name', 'google-site-verification', seo.googleSiteVerification), // Search Console の持ち主の確認。消すと確認が外れる
     `<link rel="canonical" href="${esc(url(loc))}">`,
     `<link rel="alternate" hreflang="ja" href="${esc(url('ja'))}">`,
     `<link rel="alternate" hreflang="en" href="${esc(url('en'))}">`,

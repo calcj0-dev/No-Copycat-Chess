@@ -3,6 +3,7 @@
  "baseUrl": "https://no-copycat-chess.vercel.app",
  "baseUrlProvisional": true,
  "ogImage": "/og.png",
+ "googleSiteVerification": "tpdmdzFZtgnY3Z6pjSQLo6TUP3nEaCx9HZ00VcoyMpc",
  "pages": {
   "ja": {
    "path": "/",

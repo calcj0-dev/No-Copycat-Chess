@@ -30,6 +30,7 @@ describe.each(['ja', 'en'] as const)('%s のページ', (loc) => {
     expect(pg.description.length).toBeGreaterThanOrEqual(loc === 'ja' ? 80 : 100);
     expect(pg.description.length).toBeLessThanOrEqual(loc === 'ja' ? 160 : 200);
   });
+  it('Search Console の確認用タグが head にある', () => expect(html.slice(0, html.indexOf('</head>'))).toContain('<meta name="google-site-verification" content="tpdmdzFZtgnY3Z6pjSQLo6TUP3nEaCx9HZ00VcoyMpc">'));
   it('canonical と日英の対', () => {
     expect(html).toContain(`<link rel="canonical" href="${url(loc)}">`);
     expect(html).toContain(`<link rel="alternate" hreflang="ja" href="${url('ja')}">`);
